@@ -16,7 +16,7 @@ export default function Beranda() {
         const currentPath = location.pathname;
 
         const params = new URLSearchParams(window.location.search);
-        const vValue = params.get("v");
+        const vValue = params.get("vT");
 
         if (vValue) {
             setToken(vValue);
