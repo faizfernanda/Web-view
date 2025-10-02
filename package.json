@@ -1,6 +1,6 @@
 {
   "name": "skeleton-mobile",
-  "version": "0.0.37",
+  "version": "0.0.38",
   "private": true,
   "dependencies": {
     "@babel/core": "^7.16.0",
