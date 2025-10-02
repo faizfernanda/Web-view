@@ -2,12 +2,14 @@ import { Button } from 'antd-mobile';
 import React, { useEffect, useState } from 'react'
 import useTokenStore from '../../stores/useTokenStore';
 import { useLocation, useNavigate } from 'react-router-dom';
+import defaultPhoto from "../../assets/img/default-photo.jpg";
 
 export default function Beranda() {
     const navigate = useNavigate();
     const location = useLocation();
 
     const [data, setData] = useState(null);
+    const [imageSrc, setImageSrc] = useState(null);
     const { token, setToken, clearToken } = useTokenStore();
 
     useEffect(() => {
@@ -35,40 +37,67 @@ export default function Beranda() {
     }, [token, location.pathname]);
 
     useEffect(() => {
-        const fetchUserData = async () => {
-            const url =
-                "https://api-beta.kai.id/qa/kaisuperapps/multirater/v1/user/get-user-token";
-
-            try {
-                const response = await fetch(url, {
-                    method: "POST",
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                });
-
-                if (response.status === 401) {
-                    // clear token jika return 401
-                    clearToken();
-                    navigate("/401");
-                    // window.location.replace("/#/401");
-                } else if (!response.ok) {
-                    throw new Error(`HTTP Error: ${response.status}`);
-                } else {
-                    navigate("/");
-                }
-
-                const result = await response.json();
-                setData(result);
-            } catch (error) {
-                console.error("Fetch error:", error.message);
-            }
-        };
-
         if (token) {
             fetchUserData();
+            if (data) fetchImage();
         }
-    }, [token, clearToken]);
+    }, [token]);
+
+    // Fetch image hanya setelah data sukses didapat
+    useEffect(() => {
+        if (data && data.status === "Success" && data.data?.profile_URL) {
+            fetchImage(data.data.profile_URL);
+        }
+    }, [data]);
+
+    const fetchUserData = async () => {
+        const url =
+            "https://api-beta.kai.id/qa/kaisuperapps/auth/get-user-token";
+
+        try {
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            if (response.status === 401) {
+                // clear token jika return 401
+                clearToken();
+                navigate("/401");
+                // window.location.replace("/#/401");
+            } else if (!response.ok) {
+                throw new Error(`HTTP Error: ${response.status}`);
+            } else {
+                navigate("/");
+            }
+
+            const result = await response.json();
+            setData(result);
+        } catch (error) {
+            console.error("Fetch error:", error.message);
+        }
+    };
+
+    const fetchImage = async () => {
+        try {
+            const response = await fetch(data["data"]["profile_URL"], {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+            if (!response.ok) throw new Error("Gagal fetch image");
+
+            const blob = await response.blob();
+            const objectUrl = URL.createObjectURL(blob);
+            setImageSrc(objectUrl);
+
+            return () => URL.revokeObjectURL(objectUrl); // cleanup
+        } catch (err) {
+            console.error("Error fetch image:", err);
+        }
+    };
 
     return <>
         <div className="container" style={{ textAlign: 'center', padding: "16px" }}>
@@ -88,7 +117,7 @@ export default function Beranda() {
                             <div style={{ marginBottom: "8px" }}>Area : {data["data"]["area"]}</div>
                             <div style={{ marginBottom: "8px" }}>Perusahaan : {data["data"]["company_code"]}</div>
                             <div style={{ marginBottom: "8px" }}>
-                                <img src={data["data"]["profile_URL"]} alt="Profile" width={100} />
+                                <img src={imageSrc || defaultPhoto} alt="Profile" width={100} />
                             </div>
                         </div>
                     ) : (
@@ -97,8 +126,8 @@ export default function Beranda() {
                 </>
             ) : (
                 <div>
-                    <p>Token : {token}</p>
-                    <p>{JSON.stringify(data)}</p>
+                    {/* <p>Token : {token}</p>
+                    <p>{JSON.stringify(data)}</p> */}
                     <p>Loading data...</p>
                 </div>
             )}
