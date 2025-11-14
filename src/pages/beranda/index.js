@@ -52,7 +52,7 @@ export default function Beranda() {
 
     const fetchUserData = async () => {
         const url =
-            "https://api-beta.kai.id/qa/kaisuperapps/auth/get-user-token";
+            "https://api-beta.kai.id/qa/kaisuperapps/auth-sso/validate-token-esa";
 
         try {
             const response = await fetch(url, {
