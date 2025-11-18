@@ -1,0 +1,108 @@
+.detail-page {
+  padding: 16px;
+  background: #eef3fa;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.detail-back {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* FOTO UTAMA */
+.detail-photo-main {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #dbe4f3;
+}
+
+.detail-photo-main img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.detail-photo-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(0,0,0,.6);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.detail-thumb {
+  width: 60px;
+  height: 50px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.detail-thumb.active {
+  border: 2px solid #1d5cff;
+}
+
+/* INFO BARANG */
+.detail-info h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a2c4a;
+}
+
+.detail-code {
+  margin: 4px 0 12px;
+  font-size: 14px;
+  color: #6c7a92;
+}
+
+/* LIST GUDANG */
+.detail-warehouse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-warehouse-card {
+  background: white;
+  padding: 14px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.detail-warehouse-card h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.detail-warehouse-card p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.detail-button {
+  background: transparent;
+  border: none;
+  color: #ff7a00;
+  font-weight: 600;
+  cursor: pointer;
+}

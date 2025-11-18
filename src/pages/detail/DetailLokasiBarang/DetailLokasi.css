@@ -1,0 +1,132 @@
+.lokasi-page {
+  background: #eef3fa;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.lokasi-header {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.lokasi-back {
+  font-size: 22px;
+  background: none;
+  border: none;
+  margin-right: 10px;
+}
+
+.lokasi-photo img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.lokasi-info {
+  padding: 16px;
+}
+
+.lokasi-info h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.lokasi-info h3 {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.lokasi-label {
+  margin: 0;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.lokasi-price {
+  margin: 0;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.lokasi-stock {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.lokasi-tabs {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 12px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.lokasi-tabs button {
+  font-size: 15px;
+  padding-bottom: 6px;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+}
+
+.lokasi-tabs button.active {
+  border-bottom: 2px solid #1d5cff;
+  color: #1d5cff;
+  font-weight: bold;
+}
+
+.lokasi-table {
+  background: white;
+  margin: 8px 16px;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.lokasi-table .row {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.lokasi-table span {
+  width: 130px;
+  font-size: 14px;
+  color: #333;
+}
+
+.lokasi-table p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.lokasi-spec-card {
+  background: white;
+  margin: 8px 16px;
+  padding: 18px;
+  border-radius: 10px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.lokasi-spec-card h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: #111827;
+}
+
+.lokasi-spec-card p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}

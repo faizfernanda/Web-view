@@ -1,0 +1,332 @@
+/* ==================================================================
+   PAGE WRAPPER
+==================================================================== */
+.cek-page {
+  padding: 16px;
+  background: #e3e9f4; /* abu kebiruan seperti mockup */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ==================================================================
+   SEARCH BAR AREA
+==================================================================== */
+.cek-search-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.cek-search-input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  border: 1px solid #b9c6d6;
+  background: white;
+  color: #1e2a3b;
+}
+
+.cek-filter-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: white !important;
+  border: 1px solid #b9c6d6 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cek-filter-btn.active {
+  background: #eaf1ff !important;
+  border-color: #004a99 !important;
+  color: #004a99;
+}
+
+.cek-reset-btn {
+  color: #004a99 !important;
+}
+
+/* ==================================================================
+   GRID ITEMS
+==================================================================== */
+.cek-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.cek-empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 16px;
+  color: #4b5563;
+}
+
+.cek-empty-image {
+  width: 220px;
+  max-width: 80%;
+  margin-bottom: 16px;
+}
+
+.cek-empty-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cek-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease;
+}
+
+.cek-card:hover {
+  transform: translateY(-3px);
+}
+
+.cek-img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  background: #dfe6f1;
+}
+
+.cek-card-info {
+  padding: 10px;
+  background: #004a99; /* biru KAI seperti mockup */
+  color: white;
+}
+
+.cek-card-info h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cek-card-info p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* ==================================================================
+   FILTER POPUP
+==================================================================== */
+.cek-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.cek-filter-panel .adm-selector-item {
+  --checked-color: #f2972b;
+  --checked-border: 1px solid #f2972b;
+  --checked-text-color: #ffffff;
+}
+
+.cek-filter-panel .adm-selector-item .adm-selector-check-mark-wrapper {
+  border-bottom-color: #f2972b;
+  border-right-color: #f2972b;
+}
+
+.cek-filter-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.cek-filter-section {
+  background: #f5f7fb;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.cek-filter-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.cek-filter-label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cek-filter-label-text span {
+  font-weight: 600;
+  color: #111827;
+}
+
+.cek-filter-label-text small {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.cek-filter-toggle {
+  border: 1px solid #cbd5f5;
+  background: white;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #004a99;
+  cursor: pointer;
+}
+
+.cek-filter-toggle-icon {
+  transition: transform 0.2s ease;
+}
+
+.cek-filter-toggle-icon.open {
+  transform: rotate(180deg);
+}
+
+.cek-filter-selector {
+  width: 100%;
+}
+
+.cek-filter-empty {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.cek-filter-clear-btn {
+  border-radius: 10px !important;
+}
+
+.cek-filter-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cek-filter-actions .adm-button {
+  flex: 1;
+}
+
+.cek-menu-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.cek-menu-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cek-menu-btn {
+  border-radius: 10px !important;
+}
+
+.cek-sort-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.cek-sort-btn {
+  border-radius: 10px !important;
+  margin-bottom: 10px;
+}
+
+.cek-sort-btn.active {
+  background: #004a99 !important;
+  color: white !important;
+}
+
+/* ==================================================================
+   SCAN QR POPUP
+==================================================================== */
+.cek-scan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cek-scan-title {
+  font-weight: 600;
+}
+
+.cek-scan-view {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  height: 240px;
+}
+
+.cek-scan-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cek-scan-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.cek-scan-error {
+  color: #d93025;
+  font-size: 14px;
+}
+
+.cek-scan-hint {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.cek-scan-upload-btn {
+  border-radius: 12px !important;
+  border: 1px dashed #94a3b8 !important;
+}
+
+/* ==================================================================
+   FLOATING SCAN BUTTON (ORANGE FAB)
+==================================================================== */
+.cek-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #ff9f2d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  cursor: pointer;
+  z-index: 999; /* pastikan di atas grid */
+  transition: transform 0.2s ease;
+}
+
+.cek-fab:active {
+  transform: scale(0.94);
+}

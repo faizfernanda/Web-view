@@ -1,17 +1,36 @@
 
 import React from 'react';
-import { LeftOutline } from 'antd-mobile-icons'
-import { Outlet, useLocation } from 'react-router-dom';
+import { LeftOutline, MoreOutline } from 'antd-mobile-icons'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 function Navbar() {
     const location = useLocation();
+    const navigate = useNavigate();
     const [navbarHeight, setNavbarHeight] = React.useState(115);
 
-    const spaceNavbar = 50;
+    const spaceNavbar = 10;
+
+    const lokasiDetailMatch = location.pathname.match(/^\/barang\/([^/]+)\/lokasi\/[^/]+$/);
+    let lokasiWarehouseName = "";
+    if (lokasiDetailMatch) {
+        const stateWarehouse = location.state && location.state.warehouseName;
+        if (stateWarehouse) {
+            lokasiWarehouseName = stateWarehouse;
+            if (typeof window !== "undefined" && window.sessionStorage) {
+                window.sessionStorage.setItem("lokasiWarehouseName", stateWarehouse);
+            }
+        } else if (typeof window !== "undefined" && window.sessionStorage) {
+            lokasiWarehouseName = window.sessionStorage.getItem("lokasiWarehouseName") || "";
+        }
+    }
+
+    const isBeranda =
+        location.pathname === '/' ||
+        location.pathname === '' ||
+        location.pathname === '/beranda';
 
     const closeApp = () => {
-        // if (getTitle() === 'Skeleton Mobile') {
-            // If the title is Skeleton Mobile, close the app using WindVane
+        if (isBeranda) {
             window.WindVane.call(
                 "WVNavigator",
                 "pop",
@@ -20,13 +39,22 @@ function Navbar() {
                     console.log("Close successfully");
                 },
                 function (e) {
-                    alert("Failed to close");
+                    console.warn("Failed to close:", e);
                 }
             );
-        // } else {
-        //     // If the title is not Skeleton Mobile, go back to the previous page
-        //     window.history.back();
-        // }
+            return;
+        }
+
+        if (lokasiDetailMatch) {
+            navigate(`/barang/${lokasiDetailMatch[1]}`);
+            return;
+        }
+
+        navigate('/');
+    };
+
+    const openQuickMenu = () => {
+        window.dispatchEvent(new Event("beranda-menu-open"));
     };
 
     window.WindVane.call('WVNavigationBar', 'getHeight', null, function (e) {
@@ -37,24 +65,70 @@ function Navbar() {
     });
 
     const titles = {
-        '/beranda': 'Beranda',
+        '/': 'Cek Ketersediaan Barang',
+        '/beranda': 'Cek Ketersediaan Barang',
         '/401': 'Unauthorized',
         '/404': 'Not Found',
+        '/material-per-plant': 'Kantor Pusat',
     };
 
-    const getTitle = () => titles[location.pathname] || 'Skeleton Mobile';
+    const getTitleInfo = () => {
+        if (lokasiDetailMatch) {
+            return {
+                title: `${lokasiDetailMatch[1]}`,
+                subtitle: lokasiWarehouseName || 'Detail Lokasi'
+            };
+        }
+        const detailBarangMatch = location.pathname.match(/^\/barang\/([^/]+)$/);
+        if (detailBarangMatch) {
+            return {
+                title: `Detail Barang`,
+                subtitle: ''
+            };
+        }
+        const title = titles[location.pathname] || 'Cek Ketersediaan Barang';
+        const subtitle = location.pathname === '/material-per-plant' ? '' : '';
+        return { title, subtitle };
+    };
+
+    const { title, subtitle } = getTitleInfo();
 
     return (
         <>
             <nav className="navbar fixed-top bg-white shadow-sm d-flex align-items-center"
-                style={{ padding: '1rem', minHeight: `${navbarHeight - spaceNavbar}px`, boxShadow: '0px 2px 12px 0px #00000014' }}>
-                <div className="d-flex align-items-center" style={{marginTop: `${spaceNavbar}px`}}>
-                    <LeftOutline color="#202020" fontSize={20} style={{ marginRight: "16px" }} onClick={closeApp} />
-                    <h5 className="mb-0" style={{ marginRight: "60px" }}>{getTitle()}</h5>
+                style={{  minHeight: `${navbarHeight - spaceNavbar}px`, boxShadow: '0px 2px 12px 0px #00000014' }}>
+                <div className="d-flex align-items-center justify-content-between w-100" style={{marginTop: `${spaceNavbar}px`}}>
+                    <div className="d-flex align-items-center">
+                        <LeftOutline color="#202020" fontSize={20} style={{ marginRight: "16px" }} onClick={closeApp} />
+                        <div>
+                            <h5 className="mb-0">{title}</h5>
+                            {subtitle && (
+                                <small style={{ color: '#6b7280', fontWeight: 500 }}>{subtitle}</small>
+                            )}
+                        </div>
+                    </div>
+                    {isBeranda && (
+                        <button
+                            type="button"
+                            onClick={openQuickMenu}
+                            style={{
+                                border: '1px solid #d1d5db',
+                                background: '#ffffff',
+                                borderRadius: '12px',
+                                width: '42px',
+                                height: '42px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }}
+                        >
+                            <MoreOutline fontSize={20} color="#202020" />
+                        </button>
+                    )}
                 </div>
             </nav>
 
-            <div style={{ marginTop: '130px' }}>
+            <div style={{ marginTop: '100px' }}>
                 <Outlet />
             </div>
         </>

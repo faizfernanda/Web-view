@@ -1,0 +1,57 @@
+.material-plant-page {
+  padding: 16px;
+  background: #eef3fa;
+  min-height: 100vh;
+}
+
+.material-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.material-back {
+  margin-right: 10px;
+  font-size: 22px;
+  background: none;
+  border: none;
+}
+
+.material-filter-strip {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.material-filter-strip button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.material-filter-strip button.active {
+  background: #eaf1ff;
+  border-color: #004a99;
+  color: #004a99;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.material-sloc-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.material-sloc-img {
+  width: 120px;
+  margin-bottom: 10px;
+}
